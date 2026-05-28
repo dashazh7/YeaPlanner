@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YeaPlanner</title>
+    <link rel="stylesheet" href="./../css/main.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header__logo">
+                <img src="./../images/logo.svg" alt="Логотип">
+            </div>
+        </header>
+
+        <section class="add-task">
+            <form class="add-task__form">
+                <input type="text" placeholder="Добавить новую задачу" class="add-task__form-input">
+                <button class="add-task__form-button">
+                    Добавить
+                    <img src="./../images/add.svg" alt="Добавить">
+                </button>
+            </form>
+        </section>
+
+        <main class="tasks">
+            <div class="header-section">
+                <div class="header-section-left">
+                    <p>Созданные задачи</p>
+                    <span id="createdTaskCount">0</span>
+                </div>
+                <div class="header-section-right">
+                    <p>Выполненные задачи</p>
+                    <span id="completedTaskCount">0</span>
+                </div>
+            </div>
+
+            <section class="tasks-list">
+                <p class="divider"></p>
+                <div class="tasks-list__empty">
+                    <img src="./../images/clipboard.svg" alt="">
+                    <p class="tasks-list__empty-title">У вас ещё нет созданных задач</p>
+                    <p class="tasks-list__empty-text">Создавайте задачи и организуйте свои дела</p>
+                </div>
+
+                <div class="tasks-list__items"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./../js/script.js"></script>
+</body>
+</html>
