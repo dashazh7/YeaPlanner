@@ -74,6 +74,12 @@
 
 .header-section {
     display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.header-section__info {
+    display: flex;
     justify-content: space-between;
     align-items: center;
 }
@@ -102,6 +108,20 @@
 .header-section-right span {
     min-width: 52px;
     text-align: center;
+}
+
+.header-section__filter {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.tasks-filter__select {
+    background-color: #262626;
+    color: #F2F2F2;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .tasks-list {

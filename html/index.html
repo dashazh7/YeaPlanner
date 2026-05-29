@@ -26,13 +26,23 @@
 
         <main class="tasks">
             <div class="header-section">
-                <div class="header-section-left">
-                    <p>Созданные задачи</p>
-                    <span id="createdTaskCount">0</span>
+                <div class="header-section__info">
+                    <div class="header-section-left">
+                        <p>Созданные задачи</p>
+                        <span id="createdTaskCount">0</span>
+                    </div>
+                    <div class="header-section-right">
+                        <p>Выполненные задачи</p>
+                        <span id="completedTaskCount">0</span>
+                    </div>
                 </div>
-                <div class="header-section-right">
-                    <p>Выполненные задачи</p>
-                    <span id="completedTaskCount">0</span>
+                
+                <div class="header-section__filter">
+                    <select class="tasks-filter__select" name="" id="">
+                        <option value="all">Все задачи</option>
+                        <option value="active">Активные</option>
+                        <option value="completed">Завершенные</option>
+                    </select>
                 </div>
             </div>
 

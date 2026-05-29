@@ -4,6 +4,7 @@ const createdTaskCount = document.getElementById('createdTaskCount');
 const completedTaskCount = document.getElementById('completedTaskCount');
 const emptyBlock = document.querySelector('.tasks-list__empty');
 const divider = document.querySelector('.divider');
+const filterSelect = document.querySelector('.tasks-filter__select');
 
 function getTasksFromStorage() {
     return JSON.parse(localStorage.getItem('tasks')) || [];
@@ -73,6 +74,25 @@ function updateCounters() {
     completedTaskCount.textContent = `${completedTask} из ${tasksCount}`;
 }
 
+function filterTasks(filterValue) {
+    const tasks = document.querySelectorAll('.task-item');
+    tasks.forEach(task => {
+        const isCompleted = task.classList.contains('completed');
+        switch(filterValue) {
+            case 'all':
+                task.style.display = 'flex';
+                break;
+            case 'active':
+                task.style.display = isCompleted ? 'none' : 'flex';
+                break;
+            case 'completed':
+                task.style.display = isCompleted ? 'flex' : 'none';
+                break;
+        }
+    })
+}
+
+
 button.addEventListener('click', function(event) {
     event.preventDefault();
 
@@ -87,6 +107,7 @@ button.addEventListener('click', function(event) {
     stateChange();
     updateCounters();
     updateLocalStorage();
+    filterTasks(filterSelect.value);
 
     input.value = '';
 })
@@ -102,6 +123,7 @@ tasksListItems.addEventListener('click', function(event) {
         taskItem.classList.toggle('completed');
         updateCounters();
         updateLocalStorage();
+        filterTasks(filterSelect.value)
         return;
     }
 
@@ -114,6 +136,10 @@ tasksListItems.addEventListener('click', function(event) {
     }
 })
 
+filterSelect.addEventListener('change', function(event) {
+    filterTasks(event.target.value);
+});
+
 document.addEventListener('DOMContentLoaded', function() {
     const savedTasks = getTasksFromStorage();
     savedTasks.forEach(task => {
@@ -121,4 +147,5 @@ document.addEventListener('DOMContentLoaded', function() {
     })
     stateChange();
     updateCounters();
+    filterTasks(filterSelect.value)
 });
